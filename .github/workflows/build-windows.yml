@@ -1,0 +1,41 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Build ASFE.exe with PyInstaller
+        run: pyinstaller --clean --noconfirm asfe.spec
+
+      - name: Upload ASFE.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASFE-Windows-x64
+          path: |
+            dist/ASFE.exe
+            README.md
+          retention-days: 30

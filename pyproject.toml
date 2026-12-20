@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "as-firmware-extractor"
+version = "0.1.0"
+description = "Read-only USB device inspection, firmware analysis, and backup toolkit for Actions Semiconductor and Smartlink-based devices."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "ASFE Project Contributors" }
+]
+dependencies = [
+    "pydantic>=2.7,<3.0",
+    "pyusb>=1.2.1,<2.0",
+    "construct>=2.10.70,<3.0",
+    "typer>=0.12,<1.0",
+    "rich>=13.7,<15.0",
+]
+
+[project.optional-dependencies]
+gui = [
+    "PySide6>=6.7,<7.0",
+]
+dev = [
+    "pytest>=8.2,<9.0",
+    "pyinstaller>=6.8,<7.0",
+]
+
+[project.scripts]
+asfe = "app.cli:main"
+asfe-gui = "app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"

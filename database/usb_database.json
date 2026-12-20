@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "description": "ASFE USB identity database. Separates USB vendor identity from chipset identity. PID-to-chipset mappings are only added after hardware verification.",
+  "vendors": [
+    {
+      "vendor_id": "0x10D6",
+      "vendor_name": "Actions Semiconductor Co., Ltd.",
+      "identity_level": "vendor_only",
+      "verification_status": "verified_usb_if_vid",
+      "suspected_chipset_family": "Actions SoC Family",
+      "notes": "USB-IF registered vendor ID for Actions Semiconductor. Does NOT uniquely identify a specific chipset generation, operating mode, or firmware extraction capability."
+    }
+  ],
+  "devices": [],
+  "usb_class_hints": [
+    {
+      "class_code": "0x08",
+      "name": "Mass Storage",
+      "mode_hint": "normal_mass_storage",
+      "notes": "Device exposes block storage over USB. Accessible user files on mass storage are NOT internal device firmware."
+    },
+    {
+      "class_code": "0xFF",
+      "name": "Vendor Specific",
+      "mode_hint": "vendor_specific_or_bootloader_candidate",
+      "notes": "Device exposes a vendor-specific USB interface. May indicate a proprietary update/bootloader mode or vendor tool interface; requires documented protocol verification."
+    },
+    {
+      "class_code": "0x03",
+      "name": "Human Interface Device (HID)",
+      "mode_hint": "hid_control",
+      "notes": "HID interface detected. Not assumed to support firmware extraction without verified protocol documentation."
+    },
+    {
+      "class_code": "0x01",
+      "name": "Audio",
+      "mode_hint": "usb_audio",
+      "notes": "Standard USB Audio class interface."
+    },
+    {
+      "class_code": "0x02",
+      "name": "Communications and CDC Control",
+      "mode_hint": "cdc_serial",
+      "notes": "USB CDC control interface."
+    },
+    {
+      "class_code": "0xEF",
+      "name": "Miscellaneous (IAD Composite)",
+      "mode_hint": "composite",
+      "notes": "Composite device; inspect individual interface classes for operating mode."
+    }
+  ]
+}

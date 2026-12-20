@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Packaging
+build/
+dist/
+
+# Runtime outputs
+logs/*.log
+backups/*/
+!backups/.gitkeep
+!logs/.gitkeep
+
+# Local reports
+asfe_report.*

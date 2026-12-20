@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "description": "ASFE chipset identification and research database. Unverified specifications are explicitly marked; no fabricated USB opcodes, memory addresses, or firmware layouts are included.",
+  "chipsets": [
+    {
+      "chipset_id": "actions_atj2157",
+      "chipset_name": "ATJ2157",
+      "manufacturer": "Actions Semiconductor",
+      "family": "ATJ215x",
+      "verification_status": "research_target",
+      "extraction_protocol_verified": false,
+      "protocol_adapter": "actions",
+      "documented_read_only_protocol": null,
+      "known_usb_modes": [
+        "mass_storage",
+        "vendor_specific_candidate"
+      ],
+      "identification_hints": {
+        "string_keywords": ["atj2157"],
+        "usb_vendor_ids": ["0x10D6"],
+        "requires_hardware_confirmation": true
+      },
+      "notes": "Initial research target. No verified read-only firmware extraction protocol is implemented in ASFE. Do not assume ATJ2157 from USB VID 0x10D6 alone; confirm via PCB marking or verified descriptors."
+    },
+    {
+      "chipset_id": "actions_atj2158",
+      "chipset_name": "ATJ2158",
+      "manufacturer": "Actions Semiconductor",
+      "family": "ATJ215x",
+      "verification_status": "research_target",
+      "extraction_protocol_verified": false,
+      "protocol_adapter": "actions",
+      "documented_read_only_protocol": null,
+      "known_usb_modes": [
+        "mass_storage",
+        "vendor_specific_candidate"
+      ],
+      "identification_hints": {
+        "string_keywords": ["atj2158"],
+        "usb_vendor_ids": ["0x10D6"],
+        "requires_hardware_confirmation": true
+      },
+      "notes": "Initial research target. Do not assume protocol compatibility with ATJ2157 or other Actions chipsets without verified documentation."
+    },
+    {
+      "chipset_id": "sl6801",
+      "chipset_name": "SL6801",
+      "manufacturer": "Requires verification (Actions / Smartlink research target)",
+      "family": "SL680x",
+      "verification_status": "research_target",
+      "extraction_protocol_verified": false,
+      "protocol_adapter": "smartlink",
+      "documented_read_only_protocol": null,
+      "known_usb_modes": [
+        "mass_storage",
+        "vendor_specific_candidate"
+      ],
+      "identification_hints": {
+        "string_keywords": ["sl6801"],
+        "usb_vendor_ids": [],
+        "requires_hardware_confirmation": true
+      },
+      "notes": "Initial research target. Manufacturer attribution and USB identity must be verified on physical hardware (PCB marking and USB descriptors) before assigning a definitive vendor or protocol."
+    },
+    {
+      "chipset_id": "actions_generic_family",
+      "chipset_name": "Actions Semiconductor (Unspecified Generation)",
+      "manufacturer": "Actions Semiconductor",
+      "family": "Actions SoC Family",
+      "verification_status": "family_placeholder",
+      "extraction_protocol_verified": false,
+      "protocol_adapter": "actions",
+      "documented_read_only_protocol": null,
+      "known_usb_modes": [
+        "mass_storage",
+        "vendor_specific_candidate"
+      ],
+      "identification_hints": {
+        "string_keywords": ["actions", "atj21", "atj20"],
+        "usb_vendor_ids": ["0x10D6"],
+        "requires_hardware_confirmation": true
+      },
+      "notes": "Fallback family record used when USB vendor ID 0x10D6 or descriptor strings indicate Actions Semiconductor without identifying a specific chipset model."
+    },
+    {
+      "chipset_id": "smartlink_generic_family",
+      "chipset_name": "Smartlink (Unspecified Generation)",
+      "manufacturer": "Smartlink",
+      "family": "Smartlink MP3 Family",
+      "verification_status": "family_placeholder",
+      "extraction_protocol_verified": false,
+      "protocol_adapter": "smartlink",
+      "documented_read_only_protocol": null,
+      "known_usb_modes": [
+        "mass_storage",
+        "vendor_specific_candidate"
+      ],
+      "identification_hints": {
+        "string_keywords": ["smartlink"],
+        "usb_vendor_ids": [],
+        "requires_hardware_confirmation": true
+      },
+      "notes": "Fallback family record for Smartlink-based players. No verified USB VID or read-only firmware extraction protocol is bundled."
+    }
+  ]
+}
